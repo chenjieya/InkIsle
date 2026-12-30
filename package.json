@@ -1,0 +1,35 @@
+{
+  "name": "inkisle",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": "24.x",
+    "pnpm": "10.x"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @inkisle/admin-web --filter @inkisle/blog-server run dev",
+    "dev:agent": "uv run --locked --project apps/ai-agent --group server --env-file .env python -X utf8 -m langgraph_cli dev --config apps/ai-agent/langgraph.json --host 127.0.0.1 --port 4311 --no-browser",
+    "dev:studio": "pnpm dev:agent",
+    "build": "pnpm -r --if-present run build",
+    "build:agent": "uv run --locked --project apps/ai-agent --group server python -X utf8 -m langgraph_cli build --config apps/ai-agent/langgraph.json -t inkisle-agent:local",
+    "lint": "eslint . --max-warnings 0 && uv run --locked --project apps/ai-agent ruff check apps/ai-agent",
+    "lint:fix": "eslint . --fix --max-warnings 0 && uv run --locked --project apps/ai-agent ruff check --fix apps/ai-agent",
+    "format": "prettier . --write --ignore-unknown && uv run --locked --project apps/ai-agent ruff format apps/ai-agent",
+    "format:check": "prettier . --check --ignore-unknown && uv run --locked --project apps/ai-agent ruff format --check apps/ai-agent",
+    "check": "pnpm lint && pnpm format:check && pnpm -r --if-present run check",
+    "db:up": "docker compose --env-file .env -f ops/compose.dev.yaml up --wait --wait-timeout 120 mysql",
+    "db:stop": "docker compose --env-file .env -f ops/compose.dev.yaml stop mysql",
+    "test:agent": "uv run --locked --project apps/ai-agent --env-file .env python -m unittest discover -s apps/ai-agent/tests/integration"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vue-eslint-parser": "^10.5.1"
+  }
+}

@@ -1,0 +1,27 @@
+name: inkisle-agent
+
+services:
+  agent-server:
+    image: ${INKISLE_AGENT_IMAGE:?Set INKISLE_AGENT_IMAGE to the built Agent Server image}
+    environment:
+      DATABASE_URI: ${DATABASE_URI:?Set the Agent PostgreSQL connection URI}
+      REDIS_URI: ${REDIS_URI:?Set the Agent Redis connection URI}
+      INKISLE_AGENT_SERVICE_TOKENS: ${INKISLE_AGENT_SERVICE_TOKENS:?Set project service tokens}
+      INKISLE_AGENT_LOCAL_STUDIO: 'false'
+      LANGSMITH_TRACING: 'false'
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGGRAPH_CLOUD_LICENSE_KEY: ${LANGGRAPH_CLOUD_LICENSE_KEY:-}
+    ports:
+      - '127.0.0.1:${INKISLE_AGENT_PORT:-4311}:8000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/ok", timeout=3).close()',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s

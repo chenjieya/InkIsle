@@ -1,0 +1,11 @@
+{
+  "name": "@inkisle/ai-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "schemas"
+  ],
+  "exports": {
+    "./schemas/*": "./schemas/*"
+  }
+}

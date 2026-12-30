@@ -1,0 +1,8 @@
+{
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "assets": ["http/site/views/**/*.hbs"],
+    "watchAssets": true
+  }
+}

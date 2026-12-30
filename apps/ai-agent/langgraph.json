@@ -1,0 +1,19 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "python_version": "3.14",
+  "source": { "kind": "uv" },
+  "env": {
+    "LANGSMITH_TRACING": "false",
+    "LOG_COLOR": "false"
+  },
+  "graphs": {
+    "health": "inkisle_agent.workflows.health:health_graph"
+  },
+  "auth": {
+    "path": "inkisle_agent.auth.handlers:auth",
+    "disable_studio_auth": true
+  },
+  "http": {
+    "disable_webhooks": true
+  }
+}

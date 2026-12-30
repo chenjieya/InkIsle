@@ -1,0 +1,8 @@
+# Generated lockfiles
+/pnpm-lock.yaml
+/apps/ai-agent/uv.lock
+
+# Preserve hand-maintained Markdown and Ghost template layout
+/README.md
+/docs/
+**/*.hbs

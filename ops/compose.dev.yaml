@@ -1,0 +1,24 @@
+name: inkisle-dev
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${INKISLE_MYSQL_ROOT_PASSWORD:?Set INKISLE_MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: inkisle_blog
+      MYSQL_USER: inkisle_blog
+      MYSQL_PASSWORD: ${INKISLE_MYSQL_BLOG_PASSWORD:?Set INKISLE_MYSQL_BLOG_PASSWORD in .env}
+    command: ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_0900_ai_ci']
+    ports:
+      - '127.0.0.1:${INKISLE_MYSQL_PORT:-3307}:3306'
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping --host=127.0.0.1 --silent']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  mysql-data:
